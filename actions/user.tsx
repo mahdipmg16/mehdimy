@@ -2,7 +2,8 @@
 
 import db from "@/lib/db"
 
-async function GetAllUsers () {
+
+export async function GetAllUsers () {
     const users = await db.users.findMany ({
         select:{
             id:true,
@@ -13,8 +14,6 @@ async function GetAllUsers () {
     })
     return users
 }
-
-export default GetAllUsers
 
 
 export async function GetAllUsersById(id:string) {
